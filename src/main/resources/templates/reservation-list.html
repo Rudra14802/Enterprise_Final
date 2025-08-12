@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Reservations</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body class="page">
+<header class="site-header">
+  <h1 class="title">Reservations</h1>
+  <a class="btn" th:href="@{/reservations/form}">+ Create Reservation</a>
+</header>
+
+<main class="container">
+  <div class="card table-wrap">
+    <table>
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Customer ID</th>
+        <th>Flight #</th>
+        <th>Origin</th>
+        <th>Destination</th>
+        <th>Seat #</th>
+        <th>Status</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="res : ${reservations}">
+        <td th:text="${res.reservationId}">R-1</td>
+        <td th:text="${res.customerId}">C001</td>
+        <td th:text="${res.flightNumber}">FL123</td>
+        <td th:text="${res.origin}">Toronto</td>
+        <td th:text="${res.destination}">New York</td>
+        <td th:text="${res.seatNumber}">12A</td>
+        <td th:text="${res.status}">CONFIRMED</td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(reservations)}">
+        <td colspan="7" style="text-align:center; color: var(--muted); padding: 16px;">
+          No reservations yet.
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <small>Husky Air • Reservations</small>
+</footer>
+</body>
+</html>

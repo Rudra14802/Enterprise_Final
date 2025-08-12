@@ -1,0 +1,29 @@
+[
+  {
+    "reservationId": "R001",
+    "customerId": "C001",
+    "flightNumber": "FL123",
+    "origin": "Toronto",
+    "destination": "New York",
+    "seatNumber": "12A",
+    "status": "CONFIRMED"
+  },
+  {
+    "reservationId": "R002",
+    "customerId": "C002",
+    "flightNumber": "FL456",
+    "origin": "Vancouver",
+    "destination": "Los Angeles",
+    "seatNumber": "2B",
+    "status": "PENDING"
+  },
+  {
+    "reservationId": "R003",
+    "customerId": "C003",
+    "flightNumber": "FL789",
+    "origin": "Calgary",
+    "destination": "Chicago",
+    "seatNumber": "18F",
+    "status": "CANCELLED"
+  }
+]

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Reservation</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body class="page">
+<header class="site-header">
+  <h1 class="title">Create Reservation</h1>
+  <a class="btn" th:href="@{/reservations/list}">← Back to List</a>
+</header>
+
+<main class="container">
+  <div class="card form-card">
+    <form th:action="@{/reservations/save}" th:object="${reservation}" method="post" class="form-grid">
+
+	  <div class="form-row">
+        <label for="reservationId">Reservation ID<span class="req">*</span></label>
+        <input id="reservationId" type="text" th:field="*{reservationId}" required>
+        <div class="error" th:if="${#fields.hasErrors('reservationId')}" th:errors="*{reservationId}"></div>
+      </div>
+      
+      <div class="form-row">
+        <label for="customerId">Customer ID<span class="req">*</span></label>
+        <input id="customerId" type="text" th:field="*{customerId}" required>
+        <div class="error" th:if="${#fields.hasErrors('customerId')}" th:errors="*{customerId}"></div>
+      </div>
+
+      <div class="form-row">
+        <label for="flightNumber">Flight Number<span class="req">*</span></label>
+        <input id="flightNumber" type="text" th:field="*{flightNumber}" required>
+        <div class="error" th:if="${#fields.hasErrors('flightNumber')}" th:errors="*{flightNumber}"></div>
+      </div>
+
+      <div class="form-row">
+        <label for="origin">Origin<span class="req">*</span></label>
+        <input id="origin" type="text" th:field="*{origin}" required>
+        <div class="error" th:if="${#fields.hasErrors('origin')}" th:errors="*{origin}"></div>
+      </div>
+
+      <div class="form-row">
+        <label for="destination">Destination<span class="req">*</span></label>
+        <input id="destination" type="text" th:field="*{destination}" required>
+        <div class="error" th:if="${#fields.hasErrors('destination')}" th:errors="*{destination}"></div>
+      </div>
+
+      <div class="form-row">
+        <label for="seatNumber">Seat Number</label>
+        <input id="seatNumber" type="text" th:field="*{seatNumber}">
+        <div class="error" th:if="${#fields.hasErrors('seatNumber')}" th:errors="*{seatNumber}"></div>
+      </div>
+
+      <div class="form-row">
+        <label for="status">Status<span class="req">*</span></label>
+        <select id="status" th:field="*{status}" required>
+          <option value="" disabled selected>Select status</option>
+          <option value="CONFIRMED">CONFIRMED</option>
+          <option value="PENDING">PENDING</option>
+          <option value="CANCELLED">CANCELLED</option>
+        </select>
+        <div class="error" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn">Submit</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <small>Husky Air • Reservations</small>
+</footer>
+</body>
+</html>
